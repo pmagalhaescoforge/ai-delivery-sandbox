@@ -1,0 +1,148 @@
+name: AI agent
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-agent-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+env:
+  ISSUE: ${{ github.event.issue.number }}
+  AGENT_MODEL: ${{ vars.AGENT_MODEL || 'claude-sonnet-5-5' }}
+  AGENT_MAX_BUDGET_USD: ${{ vars.AGENT_MAX_BUDGET_USD || '3' }}
+  AGENT_CLI_VERSION: 2.1.352
+
+jobs:
+  agent:
+    if: github.event.label.name == 'ai-pilot' && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AI_AGENT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AI_AGENT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Mark the issue as in progress
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          for label in status:needs-info status:blocked status:failed; do
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label "$label" >/dev/null 2>&1 || true
+          done
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label status:implementing
+
+      # No credentials are left in the checkout, so the agent can't push.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The gate, policy and report scripts run from this copy, so edits by the agent can't change them.
+      - name: Keep trusted copies of the pipeline scripts and policy
+        run: |
+          TRUSTED="$RUNNER_TEMP/trusted"
+          mkdir -p "$TRUSTED"
+          cp -R scripts policy "$TRUSTED/"
+          echo "TRUSTED=$TRUSTED" >> "$GITHUB_ENV"
+
+      - name: Build the ticket from the issue
+        run: |
+          mkdir -p .agent
+          node "$TRUSTED/scripts/ticket-cli.ts" "$GITHUB_EVENT_PATH" .agent/ticket.json
+
+      - name: Install the agent CLI
+        run: npm install -g "@anthropic-ai/claude-code@$AGENT_CLI_VERSION"
+
+      - name: Run the agent
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node "$TRUSTED/scripts/prompt-cli.ts" .agent/ticket.json > "$RUNNER_TEMP/prompt.md"
+          claude -p "$(cat "$RUNNER_TEMP/prompt.md")" \
+            --model "$AGENT_MODEL" \
+            --permission-mode dontAsk \
+            --allowedTools Read Glob Grep Edit Write \
+              "Bash(pnpm lint)" "Bash(pnpm lint-fix)" "Bash(pnpm format)" "Bash(pnpm format:check)" \
+              "Bash(pnpm type-check)" "Bash(pnpm test)" "Bash(pnpm test:*)" "Bash(pnpm build)" \
+            --disallowedTools WebFetch WebSearch \
+            --max-budget-usd "$AGENT_MAX_BUDGET_USD" \
+            --output-format json > "$RUNNER_TEMP/agent-run.json"
+          jq '{subtype, num_turns, total_cost_usd, duration_ms}' "$RUNNER_TEMP/agent-run.json" || true
+
+      - name: Check the output for leaked secrets
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          git add -A
+          LEAKED=false
+          if [[ -n "$ANTHROPIC_API_KEY" ]]; then
+            if git diff --cached | grep -qF "$ANTHROPIC_API_KEY" || grep -rqF "$ANTHROPIC_API_KEY" .agent "$RUNNER_TEMP/agent-run.json"; then
+              LEAKED=true
+              echo "::error::A secret value appeared in the agent output - nothing will be published from this run."
+            fi
+          fi
+          echo "SECRET_LEAKED=$LEAKED" >> "$GITHUB_ENV"
+
+      # Stages the agent's changes; only this staged set is committed later.
+      - name: Gate
+        run: node "$TRUSTED/scripts/gate-cli.ts" "$TRUSTED/policy/policy.json" .agent/gate.json
+
+      - name: Checks
+        run: |
+          if [[ "$(node "$TRUSTED/scripts/report-cli.ts" outcome)" != pr* ]]; then
+            echo "Skipped: no change to check."
+            exit 0
+          fi
+          : > .agent/checks.txt
+          for check in lint format:check test build; do
+            set +e
+            pnpm run "$check" > "$RUNNER_TEMP/check-${check/:/-}.log" 2>&1
+            code=$?
+            set -e
+            echo "$check $code" >> .agent/checks.txt
+            echo "pnpm $check -> exit $code"
+          done
+
+      - name: Resolve the bot identity
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          BOT_ID="$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)"
+          echo "BOT_NAME=${APP_SLUG}[bot]" >> "$GITHUB_ENV"
+          echo "BOT_EMAIL=${BOT_ID}+${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_ENV"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: bash "$TRUSTED/scripts/publish.sh"
+
+      - name: Report failure on the issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The pipeline failed before finishing. A developer needs to look at the [run]($RUN_URL)." || true
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label ai-pilot --remove-label status:implementing >/dev/null 2>&1 || true
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label status:failed || true

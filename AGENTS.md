@@ -48,7 +48,7 @@ Use Node from `.nvmrc` and pnpm (version pinned in `package.json`).
 Never modify these. If a ticket needs them, stop and say so in the PR/ticket:
 
 - `src/services/`, `src/config/`
-- `.github/`, `policy/`, `AGENTS.md`
+- `.github/`, `policy/`, `scripts/`, `AGENTS.md`
 - `package.json`, `pnpm-lock.yaml`, `.nvmrc`, and any tool config (`vite`, `vitest`, `playwright`, `eslint`, `oxlint`, `tsconfig`)
 
 Also never:

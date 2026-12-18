@@ -29,9 +29,24 @@ pnpm test:e2e
 
 ## How changes reach this repo
 
-1. A requester opens a Jira ticket with the pilot label.
-2. The delivery platform runs a coding agent on an ephemeral GitHub Actions runner, following [AGENTS.md](AGENTS.md).
-3. A deterministic gate checks the diff against [policy/policy.json](policy/policy.json) and assigns a risk level (R0-R3).
-4. A pull request is opened with a preview; the requester accepts it and, depending on the risk level, a developer reviews it.
+GitHub Issues stand in for Jira.
+
+1. A requester opens an issue with the **Change request** form.
+2. A maintainer adds the `ai-pilot` label. Only people with triage access can add labels, so nothing runs without a maintainer.
+3. [.github/workflows/agent.yml](.github/workflows/agent.yml) turns the issue into a ticket and runs a coding agent on an ephemeral runner, following [AGENTS.md](AGENTS.md). The agent step has no GitHub credentials.
+4. A deterministic gate ([scripts/gate.ts](scripts/gate.ts)) checks the diff against [policy/policy.json](policy/policy.json) and assigns a risk level (R0-R3). The gate, policy and report scripts run from a copy taken before the agent starts.
+5. Depending on the result, the pipeline opens a PR (draft for R2 or failing checks), asks the requester questions, or blocks - and comments on the issue either way.
+6. A developer reviews and merges. The pipeline can't approve or merge.
 
 Branch protection on `main` requires the PR checks and a review.
+
+### Setup
+
+| What | Where |
+|---|---|
+| GitHub App with Contents, Pull requests and Issues (read and write), installed on this repo only | GitHub settings |
+| `AI_AGENT_APP_CLIENT_ID` | Repository variable |
+| `AI_AGENT_APP_PRIVATE_KEY` | Repository secret |
+| `ANTHROPIC_API_KEY` | Repository secret |
+| `AGENT_MODEL`, `AGENT_MAX_BUDGET_USD` (optional) | Repository variables |
+| Labels | `scripts/setup-labels.sh` (once) |

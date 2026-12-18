@@ -16,8 +16,8 @@
     "lint:oxlint": "oxlint .",
     "lint:eslint": "eslint . --max-warnings=0",
     "lint-fix": "oxlint . --fix && eslint . --fix",
-    "format": "prettier --write src/ e2e/",
-    "format:check": "prettier --check src/ e2e/"
+    "format": "prettier --write src/ e2e/ scripts/",
+    "format:check": "prettier --check src/ e2e/ scripts/"
   },
   "dependencies": {
     "vue": "^3.5.47"
