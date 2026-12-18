@@ -26,11 +26,11 @@ Use Node from `.nvmrc` and pnpm (version pinned in `package.json`).
 | Path | Contents |
 |---|---|
 | `src/content/{en,de,fr}.json` | All visible copy, one file per locale; shape in `src/content/types.ts` |
-| `src/theme/tokens.css` | Design tokens: colours, typography, spacing, radii |
+| `src/theme/tokens.css` | Design tokens: typography, spacing, radii, and colours for the dark and light themes (both must be updated together) |
 | `src/theme/base.css` | Global styles and shared classes |
 | `src/sections/` | One component per page section, in page order in `src/App.vue` |
 | `src/components/` | Reusable components (button, countdown, nav, heading, reveal) |
-| `src/composables/` | Logic: locale/content, countdown, email validation, scroll reveal |
+| `src/composables/` | Logic: locale/content, colour theme, countdown, email validation, scroll reveal |
 | `src/**/__tests__/` | Unit tests next to the code they test |
 | `e2e/` | Playwright smoke tests (desktop + mobile) |
 

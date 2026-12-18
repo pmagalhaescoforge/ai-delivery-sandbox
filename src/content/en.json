@@ -1,14 +1,35 @@
 {
   "nav": {
     "links": [
-      { "label": "Highlights", "href": "#highlights" },
-      { "label": "Programme", "href": "#schedule" },
-      { "label": "Artists", "href": "#artists" },
-      { "label": "FAQ", "href": "#faq" },
-      { "label": "Tickets", "href": "#newsletter" }
+      {
+        "label": "Highlights",
+        "href": "#highlights"
+      },
+      {
+        "label": "Programme",
+        "href": "#schedule"
+      },
+      {
+        "label": "Artists",
+        "href": "#artists"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "label": "Tickets",
+        "href": "#newsletter"
+      }
     ],
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "theme": {
+      "label": "Colour theme",
+      "system": "System theme",
+      "light": "Light theme",
+      "dark": "Dark theme"
+    }
   },
   "hero": {
     "eyebrow": "Basel · 10-12 June 2027",
@@ -36,7 +57,10 @@
         "title": "Live audiovisual sets",
         "text": "Musicians and visual artists performing together every night."
       },
-      { "title": "Free entry", "text": "All outdoor installations are free and open until 1 am." },
+      {
+        "title": "Free entry",
+        "text": "All outdoor installations are free and open until 1 am."
+      },
       {
         "title": "Guided night walks",
         "text": "Small-group tours with the curators, in four languages."
@@ -45,30 +69,70 @@
   },
   "schedule": {
     "title": "Programme",
-    "columns": { "time": "Time", "event": "Event", "venue": "Venue" },
+    "columns": {
+      "time": "Time",
+      "event": "Event",
+      "venue": "Venue"
+    },
     "days": [
       {
         "label": "Thursday 10 June",
         "items": [
-          { "time": "19:00", "event": "Opening ceremony", "venue": "Market Square" },
-          { "time": "20:30", "event": "Riverlight - projection mapping", "venue": "Middle Bridge" },
-          { "time": "22:00", "event": "Aurora - live AV set", "venue": "Kaserne Courtyard" }
+          {
+            "time": "19:00",
+            "event": "Opening ceremony",
+            "venue": "Market Square"
+          },
+          {
+            "time": "20:30",
+            "event": "Riverlight - projection mapping",
+            "venue": "Middle Bridge"
+          },
+          {
+            "time": "22:00",
+            "event": "Aurora - live AV set",
+            "venue": "Kaserne Courtyard"
+          }
         ]
       },
       {
         "label": "Friday 11 June",
         "items": [
-          { "time": "18:00", "event": "Curators' night walk", "venue": "Cathedral Hill" },
-          { "time": "21:00", "event": "Prism Choir", "venue": "St. Alban Church" },
-          { "time": "23:00", "event": "Afterglow club night", "venue": "Harbour Hall" }
+          {
+            "time": "18:00",
+            "event": "Curators' night walk",
+            "venue": "Cathedral Hill"
+          },
+          {
+            "time": "21:00",
+            "event": "Prism Choir",
+            "venue": "St. Alban Church"
+          },
+          {
+            "time": "23:00",
+            "event": "Afterglow club night",
+            "venue": "Harbour Hall"
+          }
         ]
       },
       {
         "label": "Saturday 12 June",
         "items": [
-          { "time": "16:00", "event": "Family light lab", "venue": "Museum Garden" },
-          { "time": "20:00", "event": "Drone ballet", "venue": "Rhine Promenade" },
-          { "time": "22:30", "event": "Closing parade", "venue": "Old Town" }
+          {
+            "time": "16:00",
+            "event": "Family light lab",
+            "venue": "Museum Garden"
+          },
+          {
+            "time": "20:00",
+            "event": "Drone ballet",
+            "venue": "Rhine Promenade"
+          },
+          {
+            "time": "22:30",
+            "event": "Closing parade",
+            "venue": "Old Town"
+          }
         ]
       }
     ]
@@ -76,12 +140,36 @@
   "artists": {
     "title": "Artists",
     "items": [
-      { "name": "Mara Lindqvist", "discipline": "Light sculpture", "country": "Sweden" },
-      { "name": "Studio Halo", "discipline": "Projection mapping", "country": "Netherlands" },
-      { "name": "Kenji Arai", "discipline": "Audiovisual performance", "country": "Japan" },
-      { "name": "Collectif Lueur", "discipline": "Interactive installation", "country": "France" },
-      { "name": "Ola Mensah", "discipline": "Kinetic light", "country": "Ghana" },
-      { "name": "Prism Choir", "discipline": "Choral and light", "country": "Switzerland" }
+      {
+        "name": "Mara Lindqvist",
+        "discipline": "Light sculpture",
+        "country": "Sweden"
+      },
+      {
+        "name": "Studio Halo",
+        "discipline": "Projection mapping",
+        "country": "Netherlands"
+      },
+      {
+        "name": "Kenji Arai",
+        "discipline": "Audiovisual performance",
+        "country": "Japan"
+      },
+      {
+        "name": "Collectif Lueur",
+        "discipline": "Interactive installation",
+        "country": "France"
+      },
+      {
+        "name": "Ola Mensah",
+        "discipline": "Kinetic light",
+        "country": "Ghana"
+      },
+      {
+        "name": "Prism Choir",
+        "discipline": "Choral and light",
+        "country": "Switzerland"
+      }
     ]
   },
   "testimonials": {
@@ -141,9 +229,18 @@
     "tagline": "A sandbox event. Not a real festival.",
     "copyright": "© 2025 Northlight Festival",
     "links": [
-      { "label": "Privacy", "href": "#privacy" },
-      { "label": "Imprint", "href": "#imprint" },
-      { "label": "Contact", "href": "mailto:hello@example.com" }
+      {
+        "label": "Privacy",
+        "href": "#privacy"
+      },
+      {
+        "label": "Imprint",
+        "href": "#imprint"
+      },
+      {
+        "label": "Contact",
+        "href": "mailto:hello@example.com"
+      }
     ]
   }
 }

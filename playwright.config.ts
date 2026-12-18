@@ -17,7 +17,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    // Theme switching is tested on desktop; the switcher itself is unit-tested.
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /theme\.spec\.ts/ },
   ],
   // BASE_URL lets the same tests run against a deployed preview or staging URL.
   webServer: process.env.BASE_URL

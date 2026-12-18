@@ -50,7 +50,7 @@ const { t } = useContent()
   inset: 0;
   z-index: -1;
   filter: blur(80px);
-  opacity: 0.7;
+  opacity: var(--glow-opacity);
 }
 
 .hero__orb {

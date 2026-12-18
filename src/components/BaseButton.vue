@@ -44,7 +44,7 @@ withDefaults(
 
 .btn--primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
