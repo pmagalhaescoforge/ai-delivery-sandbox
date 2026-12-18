@@ -70,7 +70,7 @@ async function onSubmit() {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background:
-    radial-gradient(circle at top left, rgb(124 92 255 / 0.25), transparent 60%),
+    radial-gradient(circle at top left, var(--color-accent-wash), transparent 60%),
     var(--color-surface);
 }
 

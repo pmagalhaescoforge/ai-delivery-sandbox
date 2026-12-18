@@ -1,14 +1,35 @@
 {
   "nav": {
     "links": [
-      { "label": "Temps forts", "href": "#highlights" },
-      { "label": "Programme", "href": "#schedule" },
-      { "label": "Artistes", "href": "#artists" },
-      { "label": "FAQ", "href": "#faq" },
-      { "label": "Billets", "href": "#newsletter" }
+      {
+        "label": "Temps forts",
+        "href": "#highlights"
+      },
+      {
+        "label": "Programme",
+        "href": "#schedule"
+      },
+      {
+        "label": "Artistes",
+        "href": "#artists"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "label": "Billets",
+        "href": "#newsletter"
+      }
     ],
     "menu": "Menu",
-    "close": "Fermer"
+    "close": "Fermer",
+    "theme": {
+      "label": "Thème de couleur",
+      "system": "Thème du système",
+      "light": "Thème clair",
+      "dark": "Thème sombre"
+    }
   },
   "hero": {
     "eyebrow": "Bâle · 10-12 juin 2027",
@@ -48,18 +69,30 @@
   },
   "schedule": {
     "title": "Programme",
-    "columns": { "time": "Heure", "event": "Événement", "venue": "Lieu" },
+    "columns": {
+      "time": "Heure",
+      "event": "Événement",
+      "venue": "Lieu"
+    },
     "days": [
       {
         "label": "Jeudi 10 juin",
         "items": [
-          { "time": "19:00", "event": "Cérémonie d'ouverture", "venue": "Place du Marché" },
+          {
+            "time": "19:00",
+            "event": "Cérémonie d'ouverture",
+            "venue": "Place du Marché"
+          },
           {
             "time": "20:30",
             "event": "Riverlight - projection mapping",
             "venue": "Pont du Milieu"
           },
-          { "time": "22:00", "event": "Aurora - set AV live", "venue": "Cour de la Kaserne" }
+          {
+            "time": "22:00",
+            "event": "Aurora - set AV live",
+            "venue": "Cour de la Kaserne"
+          }
         ]
       },
       {
@@ -70,16 +103,36 @@
             "event": "Balade nocturne des commissaires",
             "venue": "Colline de la cathédrale"
           },
-          { "time": "21:00", "event": "Prism Choir", "venue": "Église St-Alban" },
-          { "time": "23:00", "event": "Soirée club Afterglow", "venue": "Halle du port" }
+          {
+            "time": "21:00",
+            "event": "Prism Choir",
+            "venue": "Église St-Alban"
+          },
+          {
+            "time": "23:00",
+            "event": "Soirée club Afterglow",
+            "venue": "Halle du port"
+          }
         ]
       },
       {
         "label": "Samedi 12 juin",
         "items": [
-          { "time": "16:00", "event": "Atelier lumière en famille", "venue": "Jardin du musée" },
-          { "time": "20:00", "event": "Ballet de drones", "venue": "Promenade du Rhin" },
-          { "time": "22:30", "event": "Parade de clôture", "venue": "Vieille ville" }
+          {
+            "time": "16:00",
+            "event": "Atelier lumière en famille",
+            "venue": "Jardin du musée"
+          },
+          {
+            "time": "20:00",
+            "event": "Ballet de drones",
+            "venue": "Promenade du Rhin"
+          },
+          {
+            "time": "22:30",
+            "event": "Parade de clôture",
+            "venue": "Vieille ville"
+          }
         ]
       }
     ]
@@ -87,12 +140,36 @@
   "artists": {
     "title": "Artistes",
     "items": [
-      { "name": "Mara Lindqvist", "discipline": "Sculpture lumineuse", "country": "Suède" },
-      { "name": "Studio Halo", "discipline": "Projection mapping", "country": "Pays-Bas" },
-      { "name": "Kenji Arai", "discipline": "Performance audiovisuelle", "country": "Japon" },
-      { "name": "Collectif Lueur", "discipline": "Installation interactive", "country": "France" },
-      { "name": "Ola Mensah", "discipline": "Lumière cinétique", "country": "Ghana" },
-      { "name": "Prism Choir", "discipline": "Chœur et lumière", "country": "Suisse" }
+      {
+        "name": "Mara Lindqvist",
+        "discipline": "Sculpture lumineuse",
+        "country": "Suède"
+      },
+      {
+        "name": "Studio Halo",
+        "discipline": "Projection mapping",
+        "country": "Pays-Bas"
+      },
+      {
+        "name": "Kenji Arai",
+        "discipline": "Performance audiovisuelle",
+        "country": "Japon"
+      },
+      {
+        "name": "Collectif Lueur",
+        "discipline": "Installation interactive",
+        "country": "France"
+      },
+      {
+        "name": "Ola Mensah",
+        "discipline": "Lumière cinétique",
+        "country": "Ghana"
+      },
+      {
+        "name": "Prism Choir",
+        "discipline": "Chœur et lumière",
+        "country": "Suisse"
+      }
     ]
   },
   "testimonials": {
@@ -152,9 +229,18 @@
     "tagline": "Un événement fictif. Pas un vrai festival.",
     "copyright": "© 2025 Northlight Festival",
     "links": [
-      { "label": "Confidentialité", "href": "#privacy" },
-      { "label": "Mentions légales", "href": "#imprint" },
-      { "label": "Contact", "href": "mailto:hello@example.com" }
+      {
+        "label": "Confidentialité",
+        "href": "#privacy"
+      },
+      {
+        "label": "Mentions légales",
+        "href": "#imprint"
+      },
+      {
+        "label": "Contact",
+        "href": "mailto:hello@example.com"
+      }
     ]
   }
 }

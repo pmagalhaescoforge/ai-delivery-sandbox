@@ -45,7 +45,7 @@ const units = computed(() => {
   align-items: center;
   min-width: 72px;
   padding: var(--space-3) var(--space-2);
-  background: rgb(255 255 255 / 0.06);
+  background: var(--color-glass);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   backdrop-filter: blur(8px);

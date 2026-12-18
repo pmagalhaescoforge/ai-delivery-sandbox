@@ -74,7 +74,7 @@ const day = computed(() => t.value.schedule.days[activeDay.value] ?? t.value.sch
 .schedule__tab--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .schedule__table {

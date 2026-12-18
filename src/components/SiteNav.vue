@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import { useContent } from '@/composables/useContent'
 
 const { t, locale, locales, setLocale } = useContent()
@@ -59,6 +60,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
             {{ item.label }}
           </button>
         </div>
+
+        <ThemeSwitcher />
       </nav>
     </div>
   </header>
@@ -77,7 +80,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .nav--scrolled {
-  background: rgb(7 7 15 / 0.85);
+  background: var(--color-nav-bg);
   backdrop-filter: blur(12px);
   border-bottom-color: var(--color-border);
 }
@@ -109,7 +112,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .nav__menu {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
 .nav__links {
@@ -147,7 +150,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .nav__locale--active {
   color: var(--color-text);
-  background: rgb(255 255 255 / 0.1);
+  background: var(--color-hover);
 }
 
 @media (max-width: 767px) {

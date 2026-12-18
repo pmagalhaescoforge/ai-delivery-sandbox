@@ -5,6 +5,7 @@ export interface SiteContent {
     links: { label: string; href: string }[]
     menu: string
     close: string
+    theme: { label: string; system: string; light: string; dark: string }
   }
   hero: {
     eyebrow: string
