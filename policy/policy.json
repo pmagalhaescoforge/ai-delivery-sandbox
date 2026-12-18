@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "application": "ai-delivery-sandbox",
+  "forbidden": {
+    "paths": [
+      "src/services/**",
+      "src/config/**",
+      ".github/**",
+      "policy/**",
+      "AGENTS.md",
+      "package.json",
+      "pnpm-lock.yaml",
+      "vite.config.ts",
+      "vitest.config.ts",
+      "playwright.config.ts",
+      "eslint.config.ts",
+      ".oxlintrc.json",
+      "tsconfig*.json",
+      ".nvmrc"
+    ],
+    "result": "R3"
+  },
+  "limits": {
+    "maxFilesChanged": 5,
+    "maxLinesChanged": 150,
+    "result": "R2"
+  },
+  "weakenedTests": {
+    "patterns": [
+      "\\.skip\\(",
+      "\\.only\\(",
+      "it\\.todo\\(",
+      "eslint-disable",
+      "@ts-ignore",
+      "@ts-expect-error"
+    ],
+    "deletedTestFiles": true,
+    "snapshotChanges": "src/**/__snapshots__/**",
+    "result": "R2"
+  },
+  "levels": {
+    "R0": {
+      "paths": ["src/content/*.json", "src/theme/tokens.css"],
+      "approval": "requester"
+    },
+    "R1": {
+      "paths": [
+        "src/components/**",
+        "src/composables/**",
+        "src/sections/**",
+        "src/theme/**",
+        "src/content/**",
+        "src/App.vue",
+        "e2e/**",
+        "index.html"
+      ],
+      "approval": "requester+developer"
+    },
+    "R2": { "approval": "developer-triage" },
+    "R3": { "approval": "blocked" }
+  }
+}
