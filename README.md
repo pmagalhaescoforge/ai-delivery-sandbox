@@ -6,19 +6,6 @@ Not a real festival - all names and content are fictional.
 
 **What this repo is for and how the pipeline works:** [docs/proposal.md](docs/proposal.md).
 
-## See it in action
-
-A change request goes from a GitHub issue to a live change, with no code written by hand:
-
-1. A requester opens a **Change request** issue and the `ai-pilot` label is added.
-2. The **AI agent** workflow runs: the agent edits the code, then the checks and the diff gate run.
-3. The agent opens a pull request with the risk level (here `risk:R0`, content only) and comments on the issue.
-4. A human reviews and merges; GitHub Pages deploys the new version.
-
-![Demo: from issue to pull request to the live site](docs/media/demo.gif)
-
-Sped up. [Higher-quality MP4](docs/media/demo.mp4).
-
 ## Run locally
 
 ```sh
