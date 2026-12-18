@@ -11,4 +11,10 @@ describe('FaqSection', () => {
     expect(items[0]!.text()).toContain(en.faq.items[0]!.question)
     expect(items[0]!.text()).toContain(en.faq.items[0]!.answer)
   })
+
+  it('has the id the menu FAQ link points to', () => {
+    const wrapper = mount(FaqSection)
+    const faqLink = en.nav.links.find((l) => l.label === 'FAQ')
+    expect(faqLink!.href).toBe(`#${wrapper.get('section').attributes('id')}`)
+  })
 })

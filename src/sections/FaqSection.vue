@@ -6,7 +6,7 @@ const { t } = useContent()
 </script>
 
 <template>
-  <section id="faqs" class="section" data-testid="section-faq">
+  <section id="faq" class="section" data-testid="section-faq">
     <div class="container faq">
       <SectionHeading :title="t.faq.title" />
       <div class="faq__list">
