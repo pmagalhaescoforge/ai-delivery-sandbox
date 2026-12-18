@@ -9,6 +9,7 @@
       "scripts/**",
       "policy/**",
       "AGENTS.md",
+      "docs/**",
       "package.json",
       "pnpm-lock.yaml",
       "vite.config.ts",
