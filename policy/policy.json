@@ -32,10 +32,26 @@
       "url\\(\\s*[\"']?(https?:)?//",
       "\\bimport\\s*\\(\\s*[\"'](https?:)?//",
       "\\b(fetch|sendBeacon|XMLHttpRequest|WebSocket|EventSource)\\b",
-      "\\bdocument\\.(write|createElement\\s*\\(\\s*[\"']script)"
+      "\\bdocument\\.(write|createElement\\s*\\(\\s*[\"']script)",
+      "\\b(src|srcset|poster|action|formaction|data|background)\\s*=\\s*[\"'`]{0,2}[^\"'`>]*?(https?:)?//",
+      "\\bnew\\s+Image\\s*\\(",
+      "\\b(window|document|self|top|parent)\\.location(\\.href)?\\s*=(?!=)",
+      "^\\s*location(\\.href)?\\s*=(?!=)",
+      "\\blocation\\.(assign|replace)\\s*\\(",
+      "\\bwindow\\.open\\s*\\(",
+      "\\b(javascript|vbscript):",
+      "\\bdata:text/html"
     ],
     "allowedOrigins": [],
     "result": "R3"
+  },
+  "contentLinks": {
+    "description": "A content link that is not an in-page anchor needs a developer review",
+    "paths": [
+      "src/content/*.json"
+    ],
+    "addedLinePattern": "\"href\"\\s*:\\s*\"(?!#)",
+    "result": "R1"
   },
   "limits": {
     "maxFilesChanged": 5,
@@ -46,12 +62,17 @@
     "patterns": [
       "\\.skip\\(",
       "\\.only\\(",
-      "it\\.todo\\(",
+      "\\.todo\\(",
+      "\\.(skipIf|runIf|fails)\\(",
+      "\\bx(it|describe|test)\\s*\\(",
       "eslint-disable",
+      "oxlint-disable",
       "@ts-ignore",
-      "@ts-expect-error"
+      "@ts-expect-error",
+      "@ts-nocheck"
     ],
     "deletedTestFiles": true,
+    "removedAssertions": true,
     "snapshotChanges": "src/**/__snapshots__/**",
     "result": "R2"
   },

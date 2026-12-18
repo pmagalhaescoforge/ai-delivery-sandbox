@@ -32,10 +32,10 @@
     }
   },
   "hero": {
-    "eyebrow": "Bâle · 10-12 juin 2027",
+    "eyebrow": "Lumenhaven · 16-18 septembre 2027",
     "title": "Northlight Festival",
-    "subtitle": "Trois nuits d'art lumineux, de musique et d'installations le long du Rhin.",
-    "dates": "10-12 juin 2027",
+    "subtitle": "Trois nuits d'art lumineux, de musique et d'installations le long du port.",
+    "dates": "16-18 septembre 2027",
     "primaryCta": "Être informé",
     "secondaryCta": "Voir le programme",
     "countdown": {
@@ -51,7 +51,7 @@
     "items": [
       {
         "title": "40 installations",
-        "text": "De grandes œuvres lumineuses sur les places, dans les cours et au bord du Rhin."
+        "text": "De grandes œuvres lumineuses sur les places, dans les cours et au bord du port."
       },
       {
         "title": "Sets audiovisuels live",
@@ -76,7 +76,7 @@
     },
     "days": [
       {
-        "label": "Jeudi 10 juin",
+        "label": "Jeudi 16 septembre",
         "items": [
           {
             "time": "19:00",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "label": "Vendredi 11 juin",
+        "label": "Vendredi 17 septembre",
         "items": [
           {
             "time": "18:00",
@@ -116,7 +116,7 @@
         ]
       },
       {
-        "label": "Samedi 12 juin",
+        "label": "Samedi 18 septembre",
         "items": [
           {
             "time": "16:00",
@@ -126,7 +126,7 @@
           {
             "time": "20:00",
             "event": "Ballet de drones",
-            "venue": "Promenade du Rhin"
+            "venue": "Promenade du port"
           },
           {
             "time": "22:30",
@@ -168,7 +168,7 @@
       {
         "name": "Prism Choir",
         "discipline": "Chœur et lumière",
-        "country": "Suisse"
+        "country": "Autriche"
       }
     ]
   },
@@ -179,7 +179,7 @@
     "items": [
       {
         "quote": "Les projections sur le pont, c'était la plus belle chose que j'ai vue cette année.",
-        "author": "Visiteuse de Zurich"
+        "author": "Visiteuse de Rotterdam"
       },
       {
         "quote": "Nous sommes venus pour une soirée et sommes restés les trois.",

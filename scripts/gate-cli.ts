@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
   evaluate,
-  parseAddedLines,
+  parseDiffLines,
   parseNameStatus,
   parseNumstat,
   type FileChange,
@@ -21,13 +21,14 @@ const git = (...args: string[]) =>
 git('add', '-A')
 const nameStatus = parseNameStatus(git('diff', '--cached', '--name-status', '--no-renames'))
 const numstat = parseNumstat(git('diff', '--cached', '--numstat', '--no-renames'))
-const addedLines = parseAddedLines(git('diff', '--cached', '-U0', '--no-renames'))
+const diffLines = parseDiffLines(git('diff', '--cached', '-U0', '--no-renames'))
 
 const changes: FileChange[] = nameStatus.map((entry) => ({
   ...entry,
   added: numstat.get(entry.path)?.added ?? 0,
   deleted: numstat.get(entry.path)?.deleted ?? 0,
-  addedLines: addedLines.get(entry.path) ?? [],
+  addedLines: diffLines.added.get(entry.path) ?? [],
+  deletedLines: diffLines.deleted.get(entry.path) ?? [],
 }))
 
 const policy = JSON.parse(readFileSync(policyPath, 'utf8')) as Policy

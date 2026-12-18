@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
+import { safeHref } from '@/config/links'
 import { useContent } from '@/composables/useContent'
 
 const { t, locale, locales, setLocale } = useContent()
@@ -43,7 +44,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <nav id="nav-menu" class="nav__menu" :class="{ 'nav__menu--open': menuOpen }">
         <ul class="nav__links">
           <li v-for="link in t.nav.links" :key="link.href">
-            <a :href="link.href" class="nav__link">{{ link.label }}</a>
+            <a :href="safeHref(link.href)" class="nav__link">{{ link.label }}</a>
           </li>
         </ul>
 

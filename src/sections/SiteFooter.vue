@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { safeHref } from '@/config/links'
 import { useContent } from '@/composables/useContent'
 
 const { t } = useContent()
@@ -13,7 +14,7 @@ const { t } = useContent()
       </div>
       <ul class="footer__links">
         <li v-for="link in t.footer.links" :key="link.href">
-          <a :href="link.href">{{ link.label }}</a>
+          <a :href="safeHref(link.href)">{{ link.label }}</a>
         </li>
       </ul>
       <p class="footer__copyright">{{ t.footer.copyright }}</p>
