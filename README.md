@@ -4,6 +4,8 @@ Target application for the AI Software Delivery Platform MVP: a fullscreen landi
 
 Not a real festival - all names and content are fictional.
 
+**What this repo is for and how the pipeline works:** [docs/proposal.md](docs/proposal.md).
+
 ## Run locally
 
 ```sh
