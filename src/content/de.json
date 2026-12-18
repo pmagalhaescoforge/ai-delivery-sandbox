@@ -32,10 +32,10 @@
     }
   },
   "hero": {
-    "eyebrow": "Basel · 10.-12. Juni 2027",
+    "eyebrow": "Lumenhaven · 16.-18. September 2027",
     "title": "Northlight Festival",
-    "subtitle": "Drei Nächte Lichtkunst, Musik und Installationen am Rhein entlang.",
-    "dates": "10.-12. Juni 2027",
+    "subtitle": "Drei Nächte Lichtkunst, Musik und Installationen am Hafen entlang.",
+    "dates": "16.-18. September 2027",
     "primaryCta": "Benachrichtigen",
     "secondaryCta": "Zum Programm",
     "countdown": {
@@ -51,7 +51,7 @@
     "items": [
       {
         "title": "40 Installationen",
-        "text": "Grosse Lichtwerke auf Plätzen, in Innenhöfen und am Rhein."
+        "text": "Grosse Lichtwerke auf Plätzen, in Innenhöfen und am Hafen."
       },
       {
         "title": "Live-AV-Sets",
@@ -76,7 +76,7 @@
     },
     "days": [
       {
-        "label": "Donnerstag, 10. Juni",
+        "label": "Donnerstag, 16. September",
         "items": [
           {
             "time": "19:00",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "label": "Freitag, 11. Juni",
+        "label": "Freitag, 17. September",
         "items": [
           {
             "time": "18:00",
@@ -116,7 +116,7 @@
         ]
       },
       {
-        "label": "Samstag, 12. Juni",
+        "label": "Samstag, 18. September",
         "items": [
           {
             "time": "16:00",
@@ -126,7 +126,7 @@
           {
             "time": "20:00",
             "event": "Drohnenballett",
-            "venue": "Rheinpromenade"
+            "venue": "Hafenpromenade"
           },
           {
             "time": "22:30",
@@ -168,7 +168,7 @@
       {
         "name": "Prism Choir",
         "discipline": "Chor und Licht",
-        "country": "Schweiz"
+        "country": "Österreich"
       }
     ]
   },
@@ -179,7 +179,7 @@
     "items": [
       {
         "quote": "Die Projektionen auf der Brücke waren das Schönste, was ich dieses Jahr gesehen habe.",
-        "author": "Besucherin aus Zürich"
+        "author": "Besucherin aus Rotterdam"
       },
       {
         "quote": "Wir kamen für einen Abend und blieben alle drei.",

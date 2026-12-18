@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest'
+import { isAllowedHref, looksLikeUrl } from '@/config/links'
 import { content, locales } from '..'
 
 const en = content.en
+
+function collectLinks(value: unknown, path: string, out: [string, string][]): [string, string][] {
+  if (typeof value === 'string') {
+    if (path.endsWith('.href') || looksLikeUrl(value)) out.push([path, value])
+  } else if (Array.isArray(value)) {
+    value.forEach((item, i) => collectLinks(item, `${path}[${i}]`, out))
+  } else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) collectLinks(item, `${path}.${key}`, out)
+  }
+  return out
+}
 
 describe('content', () => {
   it.each(locales.map((l) => l.code))('%s has the same sections as en', (code) => {
@@ -16,5 +28,11 @@ describe('content', () => {
     expect(content[code].schedule.days.map((d) => d.items.length)).toEqual(
       en.schedule.days.map((d) => d.items.length),
     )
+  })
+
+  it.each(locales.map((l) => l.code))('%s only links to anchors or allowed domains', (code) => {
+    const links = collectLinks(content[code], code, [])
+    expect(links.length).toBeGreaterThan(0)
+    expect(links.filter(([, href]) => !isAllowedHref(href))).toEqual([])
   })
 })

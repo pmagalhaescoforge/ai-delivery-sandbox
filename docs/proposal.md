@@ -177,13 +177,13 @@ Add what Phases 1-3 proved necessary:
 
 ### Phase 5 - Transfer to a real repo (separate decision)
 
-The sandbox proves the pipeline, not how it performs on a real codebase. Before pointing it at a real application:
+The sandbox proves the pipeline, not how it performs on a real codebase. A move to a real application is a separate decision, made with the team that owns it, and starts with a generic checklist:
 
-- Audit ~100 recent real tickets to measure what share fits the proven categories.
-- Agree scope, PR volume and ownership of `AGENTS.md` and the policy file with the team that owns the repo.
-- Start with one standalone app, not a shared library: when libraries reach apps as pinned published packages, a library change becomes a multi-repo release.
-- Fit the existing release flow: the real apps deploy per release through manual workflows, not per PR.
-- Turn off auto-merge again until the real repo has its own track record.
+- Sample recent tickets to estimate what share fits the categories the sandbox proved.
+- Agree scope, PR volume and ownership of `AGENTS.md` and the policy file.
+- Prefer a standalone app over a shared library, since a library change can mean several coordinated releases.
+- Fit the target's existing release process instead of assuming one deploy per PR.
+- Keep auto-merge off until the pipeline has a track record on that codebase.
 
 ---
 
@@ -239,9 +239,10 @@ Risk is assessed twice, and the higher result wins.
 | Touches a forbidden path (`services/`, `config/`, `.github/`, `policy/`, `package.json`, lockfile, build config) | R3 - block, no PR |
 | Adds or changes a dependency | R3 - block |
 | Adds a line that loads or embeds a resource from another origin (external `<script>`, `<iframe>`, stylesheet, `url()`, dynamic import) or a network call (`fetch`, `sendBeacon`, `WebSocket`...), in any path | R3 - block |
-| Deletes or skips tests, updates visual baselines without a matching ticket, adds lint-disable comments | R2 - draft PR, human triage |
+| Deletes, skips or marks tests as todo, removes assertions, updates snapshots without a matching ticket, adds lint or type-check disable comments | R2 - draft PR, human triage |
 | More than 5 files or 150 lines changed | R2 |
 | Touches `components/`, `composables/` or `sections/` logic | R1 |
+| Adds or changes a content link that is not an in-page anchor | R1 - developer review; the content tests also reject any domain outside the allow-list |
 | Touches only `content/` and/or `theme/` tokens | R0 |
 
 | Level | Meaning | Approval |

@@ -32,10 +32,10 @@
     }
   },
   "hero": {
-    "eyebrow": "Basel · 10-12 June 2027",
+    "eyebrow": "Lumenhaven · 16-18 September 2027",
     "title": "Northlight Festival",
-    "subtitle": "Three nights of light art, music and installations along the Rhine.",
-    "dates": "10-12 June 2027",
+    "subtitle": "Three nights of light art, music and installations along the harbour.",
+    "dates": "16-18 September 2027",
     "primaryCta": "Get notified",
     "secondaryCta": "See the programme",
     "countdown": {
@@ -51,7 +51,7 @@
     "items": [
       {
         "title": "40 installations",
-        "text": "Large-scale light works in squares, courtyards and along the river."
+        "text": "Large-scale light works in squares, courtyards and along the harbour."
       },
       {
         "title": "Live audiovisual sets",
@@ -76,7 +76,7 @@
     },
     "days": [
       {
-        "label": "Thursday 10 June",
+        "label": "Thursday 16 September",
         "items": [
           {
             "time": "19:00",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "label": "Friday 11 June",
+        "label": "Friday 17 September",
         "items": [
           {
             "time": "18:00",
@@ -116,7 +116,7 @@
         ]
       },
       {
-        "label": "Saturday 12 June",
+        "label": "Saturday 18 September",
         "items": [
           {
             "time": "16:00",
@@ -126,7 +126,7 @@
           {
             "time": "20:00",
             "event": "Drone ballet",
-            "venue": "Rhine Promenade"
+            "venue": "Harbour Promenade"
           },
           {
             "time": "22:30",
@@ -168,7 +168,7 @@
       {
         "name": "Prism Choir",
         "discipline": "Choral and light",
-        "country": "Switzerland"
+        "country": "Austria"
       }
     ]
   },
@@ -179,7 +179,7 @@
     "items": [
       {
         "quote": "The bridge projections were the most beautiful thing I saw all year.",
-        "author": "Visitor from Zurich"
+        "author": "Visitor from Rotterdam"
       },
       {
         "quote": "We came for one night and stayed for all three.",

@@ -3,10 +3,12 @@ export type RiskLevel = 'R0' | 'R1' | 'R2' | 'R3'
 export interface Policy {
   forbidden: { paths: string[]; result: RiskLevel }
   externalResources: { addedLinePatterns: string[]; allowedOrigins: string[]; result: RiskLevel }
+  contentLinks?: { paths: string[]; addedLinePattern: string; result: RiskLevel }
   limits: { maxFilesChanged: number; maxLinesChanged: number; result: RiskLevel }
   weakenedTests: {
     patterns: string[]
     deletedTestFiles: boolean
+    removedAssertions?: boolean
     snapshotChanges: string
     result: RiskLevel
   }
@@ -20,6 +22,7 @@ export interface FileChange {
   added: number
   deleted: number
   addedLines: string[]
+  deletedLines?: string[]
 }
 
 export interface GateResult {
@@ -31,6 +34,7 @@ export interface GateResult {
 
 const ORDER: RiskLevel[] = ['R0', 'R1', 'R2', 'R3']
 const TEST_FILE = ['**/__tests__/**', '**/*.spec.ts', '**/*.test.ts', 'e2e/**']
+const ASSERTION = /\b(expect|assert)\s*[.(]/g
 
 export function globToRegExp(glob: string): RegExp {
   let source = ''
@@ -65,6 +69,10 @@ function isAllowedOrigin(line: string, allowed: string[]): boolean {
   return allowed.some((origin) => line.includes(origin))
 }
 
+function countAssertions(lines: string[]): number {
+  return lines.reduce((sum, line) => sum + (line.match(ASSERTION)?.length ?? 0), 0)
+}
+
 export function evaluate(policy: Policy, changes: FileChange[]): GateResult {
   const files = changes.map((c) => c.path)
   const linesChanged = changes.reduce((sum, c) => sum + c.added + c.deleted, 0)
@@ -79,6 +87,9 @@ export function evaluate(policy: Policy, changes: FileChange[]): GateResult {
 
   const externalPatterns = policy.externalResources.addedLinePatterns.map((p) => new RegExp(p, 'i'))
   const weakenedPatterns = policy.weakenedTests.patterns.map((p) => new RegExp(p))
+  const contentLink = policy.contentLinks
+    ? new RegExp(policy.contentLinks.addedLinePattern, 'i')
+    : null
 
   for (const change of changes) {
     const paths = change.oldPath ? [change.path, change.oldPath] : [change.path]
@@ -89,20 +100,57 @@ export function evaluate(policy: Policy, changes: FileChange[]): GateResult {
       }
     }
 
+    let externalFound = false
     for (const line of change.addedLines) {
       if (
         externalPatterns.some((p) => p.test(line)) &&
         !isAllowedOrigin(line, policy.externalResources.allowedOrigins)
       ) {
+        externalFound = true
         raise(
           policy.externalResources.result,
           `external resource in ${change.path}: ${line.trim()}`,
         )
       }
+      if (
+        contentLink &&
+        policy.contentLinks &&
+        matchesAny(change.path, policy.contentLinks.paths) &&
+        contentLink.test(line)
+      ) {
+        raise(policy.contentLinks.result, `content link changed in ${change.path}: ${line.trim()}`)
+      }
       if (weakenedPatterns.some((p) => p.test(line))) {
         raise(
           policy.weakenedTests.result,
           `weakened test or check in ${change.path}: ${line.trim()}`,
+        )
+      }
+    }
+
+    // Tags split over several lines only match once the added lines are joined.
+    const joined = change.addedLines.join(' ').replace(/\s+/g, ' ')
+    const joinedMatch = externalFound
+      ? null
+      : externalPatterns.map((p) => p.exec(joined)).find(Boolean)
+    if (joinedMatch && !isAllowedOrigin(joined, policy.externalResources.allowedOrigins)) {
+      raise(
+        policy.externalResources.result,
+        `external resource across lines in ${change.path}: ${joinedMatch[0].trim()}`,
+      )
+    }
+
+    if (
+      policy.weakenedTests.removedAssertions &&
+      change.status !== 'D' &&
+      matchesAny(change.path, TEST_FILE)
+    ) {
+      const removed = countAssertions(change.deletedLines ?? [])
+      const added = countAssertions(change.addedLines)
+      if (removed > added) {
+        raise(
+          policy.weakenedTests.result,
+          `${removed - added} assertion(s) removed in ${change.path}`,
         )
       }
     }
@@ -171,16 +219,41 @@ export function parseNumstat(output: string): Map<string, { added: number; delet
   return stats
 }
 
-export function parseAddedLines(diff: string): Map<string, string[]> {
-  const lines = new Map<string, string[]>()
-  let current: string | null = null
+export interface DiffLines {
+  added: Map<string, string[]>
+  deleted: Map<string, string[]>
+}
+
+export function parseDiffLines(diff: string): DiffLines {
+  const added = new Map<string, string[]>()
+  const deleted = new Map<string, string[]>()
+  let inHeader = false
+  let oldPath: string | null = null
+  let newPath: string | null = null
+  const owner = () => newPath ?? oldPath
   for (const line of diff.split('\n')) {
-    if (line.startsWith('+++ ')) {
-      current = line === '+++ /dev/null' ? null : line.replace(/^\+\+\+ b\//, '')
-      if (current) lines.set(current, [])
-    } else if (current && line.startsWith('+')) {
-      lines.get(current)!.push(line.slice(1))
+    if (line.startsWith('diff --git ')) {
+      inHeader = true
+      oldPath = null
+      newPath = null
+    } else if (inHeader && line.startsWith('--- ')) {
+      oldPath = line === '--- /dev/null' ? null : line.replace(/^--- a\//, '')
+    } else if (inHeader && line.startsWith('+++ ')) {
+      newPath = line === '+++ /dev/null' ? null : line.replace(/^\+\+\+ b\//, '')
+      if (newPath) added.set(newPath, [])
+      const path = owner()
+      if (path && !deleted.has(path)) deleted.set(path, [])
+    } else if (line.startsWith('@@')) {
+      inHeader = false
+    } else if (!inHeader && line.startsWith('+') && newPath) {
+      added.get(newPath)!.push(line.slice(1))
+    } else if (!inHeader && line.startsWith('-') && owner()) {
+      deleted.get(owner()!)!.push(line.slice(1))
     }
   }
-  return lines
+  return { added, deleted }
+}
+
+export function parseAddedLines(diff: string): Map<string, string[]> {
+  return parseDiffLines(diff).added
 }
